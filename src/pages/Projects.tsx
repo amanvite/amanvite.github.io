@@ -8,7 +8,7 @@ import {
 } from '../components/Icons';
 
 function HatchedBand() {
-  return <div className="w-full h-7 border-b pf-border pf-hatch" />;
+  return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
 
 const FILTERS = ['All', 'TypeScript', 'JavaScript', 'Node.js', 'Kotlin'];
@@ -28,11 +28,9 @@ export default function Projects({
       : PROJECTS.filter((p) => p.tech.includes(activeFilter));
 
   return (
-    <div className="w-full">
-      <HatchedBand />
-
+    <div className="w-full flex-1 flex flex-col">
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-8">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-baseline gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-bold pf-title tracking-tight">
@@ -61,7 +59,7 @@ export default function Projects({
       </div>
 
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-3 pf-subtle flex flex-wrap items-center justify-between gap-3">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-3 pf-subtle flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {FILTERS.map((filter) => {
               const active = activeFilter === filter;
@@ -93,7 +91,7 @@ export default function Projects({
       <HatchedBand />
 
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border">
           <div className="grid grid-cols-1 sm:grid-cols-2">
             {visibleProjects.map((project, idx) => {
               const isLastRowDesktop =
@@ -187,8 +185,8 @@ export default function Projects({
 
       <HatchedBand />
 
-      <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border">
+      <div className="w-full flex-1 flex flex-col border-b pf-border">
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -265,8 +263,8 @@ export default function Projects({
 
       <HatchedBand />
 
-      <div className="w-full">
-        <footer className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+      <div className="w-full shrink-0">
+        <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={onOpenHome} className="hover:underline cursor-pointer">
               Home

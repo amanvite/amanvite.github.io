@@ -20,7 +20,7 @@ const SECTIONS = [
 ];
 
 function HatchedBand() {
-  return <div className="w-full h-7 border-b pf-border pf-hatch" />;
+  return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
 
 export default function Home({
@@ -94,12 +94,10 @@ export default function Home({
   };
 
   return (
-    <div className="w-full relative">
-      <HatchedBand />
-
+    <div className="w-full flex-1 flex flex-col relative">
       {/* Minimal Hero Section */}
       <section id="home" className="w-full border-b pf-border scroll-mt-20">
-        <div className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img
               src={PROFILE.avatar}
@@ -136,9 +134,9 @@ export default function Home({
 
       {/* Social Media Row */}
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
           <div
-            className="hidden lg:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
+            className="hidden xl:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
             style={{ fontFamily: '"Caveat", cursive' }}
           >
             <span className="text-[23px] font-bold -rotate-12 leading-none whitespace-nowrap">
@@ -231,7 +229,7 @@ export default function Home({
 
       {/* Greeting & Intro Section */}
       <section id="about" className="w-full border-b pf-border scroll-mt-20">
-        <div className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-8">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-8">
           <h2
             className="text-4xl pf-title mb-4 tracking-normal select-none"
             style={{
@@ -253,7 +251,7 @@ export default function Home({
 
       {/* Projects Section */}
       <section id="projects" className="w-full border-b pf-border scroll-mt-20">
-        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -325,8 +323,11 @@ export default function Home({
       <HatchedBand />
 
       {/* Blogs Section on Homepage */}
-      <section id="blogs" className="w-full border-b pf-border scroll-mt-20">
-        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
+      <section
+        id="blogs"
+        className="w-full flex-1 flex flex-col border-b pf-border scroll-mt-20"
+      >
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -393,8 +394,8 @@ export default function Home({
       <HatchedBand />
 
       {/* Footer */}
-      <div className="w-full">
-        <footer className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+      <div className="w-full shrink-0">
+        <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={scrollToTop} className="hover:underline cursor-pointer">
               Home

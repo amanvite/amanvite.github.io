@@ -3,7 +3,7 @@ import { BLOG_POSTS, PROFILE, type BlogPost } from '../data';
 import { ArrowUpRightIcon } from '../components/Icons';
 
 function HatchedBand() {
-  return <div className="w-full h-7 border-b pf-border pf-hatch" />;
+  return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
 
 function formatInlineText(text: string): ReactNode[] {
@@ -136,8 +136,8 @@ export default function Blogs({
 
   if (activePost) {
     return (
-      <div className="w-full pf-bg">
-        <article className="max-w-[680px] mx-auto px-5 py-10 sm:py-12">
+      <div className="w-full flex-1 flex flex-col pf-bg">
+        <article className="w-full flex-1 max-w-[680px] mx-auto px-5 py-10 sm:py-12">
           <div className="mb-6">
             <button
               onClick={() => {
@@ -169,7 +169,7 @@ export default function Blogs({
           </div>
         </article>
 
-        <footer className="max-w-[680px] mx-auto border-t pf-border px-5 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+        <footer className="w-full max-w-[680px] mx-auto border-t pf-border px-5 py-9 flex flex-col items-center gap-4 text-xs pf-muted shrink-0">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={onOpenHome} className="hover:underline cursor-pointer">
               Home
@@ -218,11 +218,9 @@ export default function Blogs({
   }
 
   return (
-    <div className="w-full">
-      <HatchedBand />
-
+    <div className="w-full flex-1 flex flex-col">
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-8">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-8">
           <div className="flex items-baseline gap-2.5">
             <h1 className="text-2xl sm:text-3xl font-bold pf-title tracking-tight">
               Blogs
@@ -239,8 +237,8 @@ export default function Blogs({
 
       <HatchedBand />
 
-      <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border">
+      <div className="w-full flex-1 flex flex-col border-b pf-border">
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border">
           {BLOG_POSTS.map((post) => (
             <article
               key={post.id}
@@ -302,8 +300,8 @@ export default function Blogs({
 
       <HatchedBand />
 
-      <div className="w-full">
-        <footer className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+      <div className="w-full shrink-0">
+        <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={onOpenHome} className="hover:underline cursor-pointer">
               Home

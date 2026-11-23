@@ -70,7 +70,9 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen pf-bg pf-text font-sans transition-colors duration-200 ${theme}`}>
+    <div
+      className={`min-h-dvh flex flex-col pf-bg pf-text font-sans transition-colors duration-200 ${theme}`}
+    >
       <style>{`
         :root {
           --pf-bg: #ffffff;
@@ -127,8 +129,8 @@ export default function App() {
         }
       `}</style>
 
-      <header className="sticky top-0 z-40 pf-card/90 backdrop-blur-md border-b pf-border h-14">
-        <div className="max-w-[820px] mx-auto h-full px-4 sm:px-8 border-x pf-border flex items-center justify-between">
+      <header className="sticky top-0 z-40 pf-card/90 backdrop-blur-md border-b pf-border h-14 shrink-0">
+        <div className="w-full lg:max-w-[820px] mx-auto h-full px-4 sm:px-8 lg:border-x pf-border flex items-center justify-between">
           <nav className="flex items-center gap-1 text-xs">
             <button
               onClick={() => handleNavigate('overview')}

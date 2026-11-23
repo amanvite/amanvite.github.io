@@ -13,7 +13,7 @@ import {
 } from '../components/Icons';
 
 function HatchedBand() {
-  return <div className="w-full h-7 border-b pf-border pf-hatch" />;
+  return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
 
 export default function About({
@@ -35,11 +35,9 @@ export default function About({
   };
 
   return (
-    <div className="w-full">
-      <HatchedBand />
-
+    <div className="w-full flex-1 flex flex-col">
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-8">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-8">
           <h1 className="text-2xl sm:text-3xl font-bold pf-title tracking-tight">
             About Me
           </h1>
@@ -47,9 +45,9 @@ export default function About({
       </div>
 
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
           <div
-            className="hidden lg:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
+            className="hidden xl:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
             style={{ fontFamily: '"Caveat", cursive' }}
           >
             <span className="text-[23px] font-bold -rotate-12 leading-none whitespace-nowrap">
@@ -141,7 +139,7 @@ export default function About({
       <HatchedBand />
 
       <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border">
           <div className="px-5 sm:px-8 py-5 border-b pf-border">
             <h2 className="text-xl font-bold pf-title tracking-tight">Stack</h2>
           </div>
@@ -183,8 +181,8 @@ export default function About({
 
       <HatchedBand />
 
-      <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border">
+      <div className="w-full flex-1 flex flex-col border-b pf-border">
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border">
           <div className="px-5 sm:px-8 py-5 border-b pf-border">
             <h2 className="text-xl font-bold pf-title tracking-tight">
               Education
@@ -270,8 +268,8 @@ export default function About({
 
       <HatchedBand />
 
-      <div className="w-full">
-        <footer className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+      <div className="w-full shrink-0">
+        <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={onOpenHome} className="hover:underline cursor-pointer">
               Home
