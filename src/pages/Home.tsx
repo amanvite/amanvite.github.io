@@ -35,7 +35,6 @@ export default function Home({
   onSelectBlogPost: (postId: string) => void;
 }) {
   const [greeting, setGreeting] = useState('Good morning');
-  const [timeStr, setTimeStr] = useState('');
   const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
@@ -44,25 +43,6 @@ export default function Home({
     if (hour < 12) setGreeting('Good morning');
     else if (hour < 18) setGreeting('Good afternoon');
     else setGreeting('Good evening');
-
-    const tick = () => {
-      try {
-        const now = new Date();
-        setTimeStr(
-          now.toLocaleTimeString('en-GB', {
-            hour12: false,
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-          }) + ' IST'
-        );
-      } catch {
-        setTimeStr('');
-      }
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -117,81 +97,40 @@ export default function Home({
     <div className="w-full relative">
       <HatchedBand />
 
-      {/* Hero Section */}
+      {/* Minimal Hero Section */}
       <section id="home" className="w-full border-b pf-border scroll-mt-20">
-        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
-          <div className="p-3 sm:p-4 pb-0">
-            <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border pf-border bg-zinc-900">
-              <img
-                src={PROFILE.banner}
-                alt="Banner"
-                className="w-full h-full object-cover opacity-90"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-
-              {timeStr && (
-                <div
-                  className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-white/15 text-[11px] text-white tracking-wider"
-                  style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                >
-                  {timeStr}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="px-5 sm:px-8 pt-2 sm:pt-1 relative z-10 flex items-end justify-between gap-4 mb-5 sm:mb-4">
-            <div className="flex items-end gap-3.5 sm:gap-4">
-              <img
-                src={PROFILE.avatar}
-                alt={PROFILE.name}
-                className="-mt-8 sm:-mt-14 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-white dark:border-zinc-900 shadow-md bg-zinc-100 shrink-0"
-              />
-              <div className="pb-0.5 sm:pb-3">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="text-xl sm:text-2xl font-bold pf-title tracking-tight leading-tight">
-                    {PROFILE.name}
-                  </h1>
-                  <VerifiedIcon className="w-[18px] h-[18px] shrink-0" />
-                </div>
-                <p
-                  className="text-xs pf-muted mt-0.5"
-                  style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                >
-                  @{PROFILE.handle}
-                </p>
+        <div className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <img
+              src={PROFILE.avatar}
+              alt={PROFILE.name}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border pf-border shadow-xs bg-zinc-100 shrink-0"
+            />
+            <div>
+              <div className="flex items-center gap-1.5">
+                <h1 className="text-xl sm:text-2xl font-bold pf-title tracking-tight leading-tight">
+                  {PROFILE.name}
+                </h1>
+                <VerifiedIcon className="w-[18px] h-[18px] shrink-0" />
               </div>
-            </div>
-
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border pf-border pf-subtle pf-hover text-[11px] font-mono pf-text transition-colors mb-3"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>github.com/{PROFILE.handle}</span>
-            </a>
-          </div>
-
-          <div className="px-5 sm:px-8 pb-6">
-            <p className="text-[13.5px] pf-text mb-5">{PROFILE.role}</p>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                onClick={onOpenProjects}
-                className="px-3.5 py-1.5 pf-btn-primary text-xs font-medium rounded-md transition-opacity cursor-pointer"
+              <p
+                className="text-xs pf-muted mt-1"
+                style={{ fontFamily: '"JetBrains Mono", monospace' }}
               >
-                View projects
-              </button>
-              <button
-                onClick={onOpenAbout}
-                className="px-3.5 py-1.5 pf-pill pf-title border pf-border text-xs font-medium rounded-md pf-hover transition-colors cursor-pointer"
-              >
-                About
-              </button>
+                @{PROFILE.handle}
+              </p>
             </div>
           </div>
+
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border pf-border pf-subtle pf-hover text-[11px] font-mono pf-text transition-colors shrink-0"
+          >
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span>github.com/{PROFILE.handle}</span>
+          </a>
         </div>
       </section>
 
