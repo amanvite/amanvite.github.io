@@ -1,4 +1,4 @@
-Title: Don’t Be Scared of AI. (Being Tech in a World That’s Upgrading)
+Title: Don’t Be Scared of AI. 
 Subtitle: It’s not AI vs Developers — it’s Developers + AI vs Time. Here’s how to actually use AI without losing your core engineering skills.
 Date: Nov 12, 2026
 ReadTime: 2 min read

@@ -5,7 +5,6 @@ import {
   LinkedinIcon,
   InstagramIcon,
   YoutubeIcon,
-  MailIcon,
   ResumeIcon,
   VerifiedIcon,
   ArrowUpRightIcon,
@@ -20,8 +19,8 @@ const SECTIONS = [
   { id: 'blogs', label: 'Blogs' },
 ];
 
-function Divider() {
-  return <div className="w-full h-6 border-y pf-border pf-hatch" />;
+function HatchedBand() {
+  return <div className="w-full h-7 border-b pf-border pf-hatch" />;
 }
 
 export default function Home({
@@ -115,9 +114,12 @@ export default function Home({
   };
 
   return (
-    <div className="max-w-[820px] mx-auto relative">
-      <main className="w-full border-x pf-border pf-card min-h-screen">
-        <section id="home" className="scroll-mt-20">
+    <div className="w-full relative">
+      <HatchedBand />
+
+      {/* Hero Section */}
+      <section id="home" className="w-full border-b pf-border scroll-mt-20">
+        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
           <div className="p-3 sm:p-4 pb-0">
             <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border pf-border bg-zinc-900">
               <img
@@ -190,108 +192,107 @@ export default function Home({
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="px-5 sm:px-8 py-3.5 border-t pf-border flex items-center pf-subtle relative">
-            <div
-              className="hidden lg:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
-              style={{ fontFamily: '"Caveat", cursive' }}
+      {/* Social Media Row */}
+      <div className="w-full border-b pf-border">
+        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
+          <div
+            className="hidden lg:flex items-center absolute -left-[104px] top-1 z-20 pf-muted select-none pointer-events-none"
+            style={{ fontFamily: '"Caveat", cursive' }}
+          >
+            <span className="text-[23px] font-bold -rotate-12 leading-none whitespace-nowrap">
+              Follow me
+            </span>
+            <svg
+              className="w-11 h-8 -ml-1 translate-y-2 pf-muted"
+              viewBox="0 0 56 36"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
             >
-              <span className="text-[23px] font-bold -rotate-12 leading-none whitespace-nowrap">
-                Follow me
-              </span>
-              <svg
-                className="w-11 h-8 -ml-1 translate-y-2 pf-muted"
-                viewBox="0 0 56 36"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              >
-                <path d="M2 8 C 16 26, 34 26, 52 17" strokeLinecap="round" />
-                <path
-                  d="M45 13 L 52 17 L 46 23"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
-                title="GitHub"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
-                title="LinkedIn"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={PROFILE.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
-                title="Instagram"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={PROFILE.youtube}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
-                title="YouTube"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={PROFILE.resumeUrl}
-                download="Aman_Verma_Resume.pdf"
-                className="h-8 px-2.5 rounded-md border pf-border pf-card inline-flex items-center gap-1.5 text-[11px] font-mono pf-title pf-hover transition-all"
-                title="Download Resume"
-              >
-                <ResumeIcon className="w-3.5 h-3.5 pf-muted" />
-                <span>Resume</span>
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
-                title="Send Email"
-              >
-                <MailIcon className="w-4 h-4" />
-              </a>
-              <button
-                onClick={copyEmail}
-                className="h-8 px-2.5 rounded-md border pf-border pf-card inline-flex items-center gap-1.5 text-[11px] font-mono pf-text pf-hover transition-all cursor-pointer"
-                title="Copy Email Address"
-              >
-                {copied ? (
-                  <>
-                    <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <CopyIcon className="w-3.5 h-3.5 pf-muted" />
-                    <span>Copy email</span>
-                  </>
-                )}
-              </button>
-            </div>
+              <path d="M2 8 C 16 26, 34 26, 52 17" strokeLinecap="round" />
+              <path
+                d="M45 13 L 52 17 L 46 23"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
-        </section>
 
-        <Divider />
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
+              title="GitHub"
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
+              title="LinkedIn"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={PROFILE.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
+              title="Instagram"
+            >
+              <InstagramIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={PROFILE.youtube}
+              target="_blank"
+              rel="noreferrer"
+              className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-all"
+              title="YouTube"
+            >
+              <YoutubeIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={PROFILE.resumeUrl}
+              download="Aman_Verma_Resume.pdf"
+              className="h-8 px-2.5 rounded-md border pf-border pf-card inline-flex items-center gap-1.5 text-[11px] font-mono pf-title pf-hover transition-all"
+              title="Download Resume"
+            >
+              <ResumeIcon className="w-3.5 h-3.5 pf-muted" />
+              <span>Resume</span>
+            </a>
+            <button
+              onClick={copyEmail}
+              className="h-8 px-2.5 rounded-md border pf-border pf-card inline-flex items-center gap-1.5 text-[11px] font-mono pf-text pf-hover transition-all cursor-pointer"
+              title="Copy Email Address"
+            >
+              {copied ? (
+                <>
+                  <CheckIcon className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <CopyIcon className="w-3.5 h-3.5 pf-muted" />
+                  <span>Copy email</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
 
-        <section id="about" className="px-5 sm:px-8 py-8 scroll-mt-20">
+      <HatchedBand />
+
+      {/* Greeting & Intro Section */}
+      <section id="about" className="w-full border-b pf-border scroll-mt-20">
+        <div className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-8">
           <h2
             className="text-4xl pf-title mb-4 tracking-normal select-none"
             style={{
@@ -303,13 +304,17 @@ export default function Home({
           </h2>
 
           <p className="text-[15px] pf-text leading-relaxed">
-            {PROFILE.availability}
+            I&apos;m {PROFILE.name}, also known online as{' '}
+            <strong className="pf-title font-medium">@{PROFILE.handle}</strong> on GitHub, LinkedIn, and Instagram. A full-stack MERN and TypeScript developer focused on building fast, reliable web and mobile applications.
           </p>
-        </section>
+        </div>
+      </section>
 
-        <Divider />
+      <HatchedBand />
 
-        <section id="projects" className="scroll-mt-20">
+      {/* Projects Section */}
+      <section id="projects" className="w-full border-b pf-border scroll-mt-20">
+        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -375,12 +380,14 @@ export default function Home({
               );
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Divider />
+      <HatchedBand />
 
-        {/* Blogs Section on Homepage */}
-        <section id="blogs" className="scroll-mt-20">
+      {/* Blogs Section on Homepage */}
+      <section id="blogs" className="w-full border-b pf-border scroll-mt-20">
+        <div className="max-w-[820px] mx-auto border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -441,11 +448,14 @@ export default function Home({
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Divider />
+      <HatchedBand />
 
-        <footer className="px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
+      {/* Footer */}
+      <div className="w-full">
+        <footer className="max-w-[820px] mx-auto border-x pf-border pf-card px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={scrollToTop} className="hover:underline cursor-pointer">
               Home
@@ -483,9 +493,9 @@ export default function Home({
             © {new Date().getFullYear()}. All rights reserved.
           </div>
         </footer>
-      </main>
+      </div>
 
-      {/* Right Index matching image_c013ff.png (No vertical line; horizontal dash on active item) */}
+      {/* Right Index */}
       <aside className="hidden xl:block fixed top-32 left-[calc(50%+442px)] w-40 z-30">
         <div>
           <h4

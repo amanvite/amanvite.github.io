@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { PROFILE, STACK, EDUCATION } from '../data';
 import {
   GithubIcon,
   LinkedinIcon,
   InstagramIcon,
   YoutubeIcon,
-  MailIcon,
   ResumeIcon,
   CopyIcon,
   CheckIcon,
@@ -24,16 +23,8 @@ export default function About({
   onOpenProjects: () => void;
   onOpenHome: () => void;
 }) {
-  const [greeting, setGreeting] = useState('Good afternoon');
   const [eduExpanded, setEduExpanded] = useState(true);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const hour = new Date().getHours();
-    if (hour < 12) setGreeting('Good morning');
-    else if (hour < 18) setGreeting('Good afternoon');
-    else setGreeting('Good evening');
-  }, []);
 
   const copyEmail = () => {
     if (navigator.clipboard) {
@@ -126,13 +117,6 @@ export default function About({
               <ResumeIcon className="w-3.5 h-3.5 pf-muted" />
               <span>Resume</span>
             </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="w-8 h-8 rounded-md border pf-border pf-card flex items-center justify-center pf-text pf-hover transition-colors"
-              title="Email"
-            >
-              <MailIcon className="w-4 h-4" />
-            </a>
             <button
               onClick={copyEmail}
               className="h-8 px-2.5 rounded-md border pf-border pf-card inline-flex items-center gap-1.5 text-[11px] font-mono pf-text pf-hover transition-colors cursor-pointer"
@@ -151,27 +135,6 @@ export default function About({
               )}
             </button>
           </div>
-        </div>
-      </div>
-
-      <HatchedBand />
-
-      <div className="w-full border-b pf-border">
-        <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-8">
-          <h2
-            className="text-4xl pf-title mb-5 tracking-normal select-none"
-            style={{
-              fontFamily: '"Caveat", "Segoe Print", "Bradley Hand", cursive',
-              fontWeight: 700,
-            }}
-          >
-            {greeting}
-          </h2>
-
-          <p className="text-xs sm:text-[14px] pf-text leading-relaxed">
-            I&apos;m {PROFILE.name}, also known online as{' '}
-            <strong className="pf-title font-medium">@{PROFILE.handle}</strong> on GitHub, LinkedIn, and Instagram. A full-stack MERN and TypeScript developer focused on building fast, reliable web and mobile applications.
-          </p>
         </div>
       </div>
 

@@ -33,7 +33,7 @@ export default function Projects({
 
       <div className="w-full border-b pf-border">
         <div className="max-w-[820px] mx-auto border-x pf-border px-5 sm:px-8 py-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-baseline gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-bold pf-title tracking-tight">
                 Projects
@@ -57,10 +57,6 @@ export default function Projects({
               <ArrowUpRightIcon className="w-3 h-3 pf-muted" />
             </a>
           </div>
-
-          <p className="text-xs sm:text-[13.5px] pf-text leading-relaxed max-w-2xl">
-            Selected full-stack web applications, media tools, mobile scanners, and browser utilities built by {PROFILE.name}.
-          </p>
         </div>
       </div>
 
