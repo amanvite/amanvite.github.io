@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PROFILE, STACK, EDUCATION } from '../data';
+import { PROFILE, EDUCATION } from '../data';
 import {
   GithubIcon,
   LinkedinIcon,
@@ -9,7 +9,6 @@ import {
   CopyIcon,
   CheckIcon,
   CollapseIcon,
-  TechBadgeIcon,
 } from '../components/Icons';
 
 function HatchedBand() {
@@ -132,49 +131,6 @@ export default function About({
                 </>
               )}
             </button>
-          </div>
-        </div>
-      </div>
-
-      <HatchedBand />
-
-      <div className="w-full border-b pf-border">
-        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border">
-          <div className="px-5 sm:px-8 py-5 border-b pf-border">
-            <h2 className="text-xl font-bold pf-title tracking-tight">Stack</h2>
-          </div>
-
-          <div>
-            {STACK.map((row) => (
-              <div
-                key={row.num}
-                className="grid grid-cols-1 sm:grid-cols-[180px_1fr] px-5 sm:px-8 py-3.5 border-b pf-border last:border-b-0 items-start sm:items-center gap-2 sm:gap-4"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="text-xs pf-muted"
-                    style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                  >
-                    {row.num}
-                  </span>
-                  <span className="text-[13px] font-medium pf-text">
-                    {row.category}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {row.items.map((item) => (
-                    <span
-                      key={item.name}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border pf-border pf-subtle text-xs font-medium pf-title"
-                    >
-                      <TechBadgeIcon type={item.icon} />
-                      <span>{item.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
