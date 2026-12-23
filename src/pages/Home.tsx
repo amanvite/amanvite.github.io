@@ -1,5 +1,5 @@
 import { useState, useEffect, type MouseEvent } from 'react';
-import { PROFILE, STACK, PROJECTS, BLOG_POSTS } from '../data';
+import { PROFILE, STACK, PROJECTS } from '../data';
 import {
   GithubIcon,
   LinkedinIcon,
@@ -18,7 +18,6 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'stack', label: 'Stack' },
   { id: 'projects', label: 'Projects' },
-  { id: 'blogs', label: 'Blogs' },
 ];
 
 function HatchedBand() {
@@ -28,13 +27,9 @@ function HatchedBand() {
 export default function Home({
   onOpenProjects,
   onOpenAbout,
-  onOpenBlogs,
-  onSelectBlogPost,
 }: {
   onOpenProjects: () => void;
   onOpenAbout: () => void;
-  onOpenBlogs: () => void;
-  onSelectBlogPost: (postId: string) => void;
 }) {
   const [greeting, setGreeting] = useState('Good morning');
   const [copied, setCopied] = useState(false);
@@ -97,7 +92,6 @@ export default function Home({
 
   return (
     <div className="w-full flex-1 flex flex-col relative">
-      {/* Minimal Hero Section */}
       <section id="home" className="w-full border-b pf-border scroll-mt-20">
         <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -134,7 +128,6 @@ export default function Home({
         </div>
       </section>
 
-      {/* Social Media Row */}
       <div className="w-full border-b pf-border">
         <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-3.5 flex items-center pf-subtle relative">
           <div
@@ -229,7 +222,6 @@ export default function Home({
 
       <HatchedBand />
 
-      {/* Greeting & Intro Section */}
       <section id="about" className="w-full border-b pf-border scroll-mt-20">
         <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-8">
           <h2
@@ -251,7 +243,6 @@ export default function Home({
 
       <HatchedBand />
 
-      {/* Stack Section */}
       <section id="stack" className="w-full border-b pf-border scroll-mt-20">
         <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border">
@@ -295,9 +286,11 @@ export default function Home({
 
       <HatchedBand />
 
-      {/* Projects Section */}
-      <section id="projects" className="w-full border-b pf-border scroll-mt-20">
-        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
+      <section
+        id="projects"
+        className="w-full flex-1 flex flex-col border-b pf-border scroll-mt-20"
+      >
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -368,78 +361,6 @@ export default function Home({
 
       <HatchedBand />
 
-      {/* Blogs Section on Homepage */}
-      <section
-        id="blogs"
-        className="w-full flex-1 flex flex-col border-b pf-border scroll-mt-20"
-      >
-        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
-          <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold pf-title tracking-tight">
-                Blogs
-              </h2>
-              <span
-                className="text-xs pf-muted"
-                style={{ fontFamily: '"JetBrains Mono", monospace' }}
-              >
-                ({BLOG_POSTS.length})
-              </span>
-            </div>
-            <button
-              onClick={onOpenBlogs}
-              className="text-xs font-medium pf-muted hover:underline transition-colors inline-flex items-center gap-1 cursor-pointer"
-            >
-              View all posts <ArrowUpRightIcon className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div>
-            {BLOG_POSTS.map((post) => (
-              <article
-                key={post.id}
-                onClick={() => onSelectBlogPost(post.id)}
-                className="px-5 sm:px-8 py-6 border-b pf-border last:border-b-0 pf-hover transition-colors cursor-pointer group"
-              >
-                <div
-                  className="flex flex-wrap items-center gap-2 text-[11px] pf-muted mb-2"
-                  style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                >
-                  <span>{post.date}</span>
-                  <span>·</span>
-                  <span>{post.readTime}</span>
-                </div>
-
-                <div className="flex items-start justify-between gap-4 mb-2">
-                  <h3 className="text-base sm:text-lg font-bold pf-title group-hover:underline leading-snug">
-                    {post.title}
-                  </h3>
-                  <ArrowUpRightIcon className="w-4 h-4 pf-muted group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-1" />
-                </div>
-
-                <p className="text-xs sm:text-[13px] pf-text leading-relaxed mb-4">
-                  {post.subtitle}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {post.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full pf-pill border pf-border text-[10.5px] pf-text"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <HatchedBand />
-
-      {/* Footer */}
       <div className="w-full shrink-0">
         <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
@@ -451,9 +372,6 @@ export default function Home({
             </button>
             <button onClick={onOpenProjects} className="hover:underline cursor-pointer">
               Projects
-            </button>
-            <button onClick={onOpenBlogs} className="hover:underline cursor-pointer">
-              Blogs
             </button>
             <a
               href={PROFILE.resumeUrl}
@@ -481,7 +399,6 @@ export default function Home({
         </footer>
       </div>
 
-      {/* Right Index */}
       <aside className="hidden xl:block fixed top-32 left-[calc(50%+442px)] w-40 z-30">
         <div>
           <h4

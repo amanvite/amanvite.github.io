@@ -2,14 +2,47 @@ import { useState, useEffect } from 'react';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
-import Blogs from './pages/Blogs';
 import { SunIcon, MoonIcon } from './components/Icons';
 
-type PageView = 'overview' | 'about' | 'projects' | 'blogs';
+type PageView = 'overview' | 'about' | 'projects';
+
+const PAGE_PATHS: Record<PageView, string> = {
+  overview: '/',
+  about: '/about',
+  projects: '/projects',
+};
+
+const PAGE_TITLES: Record<PageView, string> = {
+  overview: 'Aman Verma',
+  about: 'About | Aman Verma',
+  projects: 'Projects | Aman Verma',
+};
+
+function getPageFromPath(pathname: string): PageView {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalized === '/about') return 'about';
+  if (normalized === '/projects') return 'projects';
+  return 'overview';
+}
+
+function getInitialPage(): PageView {
+  try {
+    const redirectPath = sessionStorage.getItem('spa_redirect');
+    if (redirectPath) {
+      sessionStorage.removeItem('spa_redirect');
+      const page = getPageFromPath(redirectPath);
+      window.history.replaceState(null, '', PAGE_PATHS[page]);
+      return page;
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  return getPageFromPath(window.location.pathname);
+}
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageView>('overview');
-  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [activePage, setActivePage] = useState<PageView>(getInitialPage);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
       return localStorage.getItem('aman_theme') === 'dark' ? 'dark' : 'light';
@@ -40,9 +73,23 @@ export default function App() {
     try {
       localStorage.setItem('aman_theme', theme);
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [theme]);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[activePage];
+  }, [activePage]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePage(getPageFromPath(window.location.pathname));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -50,9 +97,11 @@ export default function App() {
 
   const handleNavigate = (page: PageView, sectionId?: string) => {
     setActivePage(page);
-    if (page !== 'blogs') {
-      setSelectedPostId(null);
+    const targetPath = PAGE_PATHS[page];
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
+
     if (page === 'overview' && sectionId) {
       setTimeout(() => {
         const el = document.getElementById(sectionId);
@@ -61,12 +110,6 @@ export default function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
-
-  const handleOpenBlogPost = (postId: string) => {
-    setSelectedPostId(postId);
-    setActivePage('blogs');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -162,22 +205,8 @@ export default function App() {
             >
               Projects
             </button>
-            <button
-              onClick={() => {
-                setSelectedPostId(null);
-                handleNavigate('blogs');
-              }}
-              className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer ${
-                activePage === 'blogs'
-                  ? 'pf-pill pf-title font-semibold'
-                  : 'pf-muted hover:opacity-80'
-              }`}
-            >
-              Blogs
-            </button>
           </nav>
 
-          {/* Segmented Pill Theme Switcher */}
           <button
             onClick={toggleTheme}
             className="inline-flex items-center p-0.5 rounded-full border pf-border pf-pill cursor-pointer transition-all"
@@ -210,11 +239,6 @@ export default function App() {
         <Home
           onOpenProjects={() => handleNavigate('projects')}
           onOpenAbout={() => handleNavigate('about')}
-          onOpenBlogs={() => {
-            setSelectedPostId(null);
-            handleNavigate('blogs');
-          }}
-          onSelectBlogPost={handleOpenBlogPost}
         />
       )}
       {activePage === 'about' && (
@@ -227,15 +251,6 @@ export default function App() {
         <Projects
           onOpenHome={() => handleNavigate('overview')}
           onOpenAbout={() => handleNavigate('about')}
-        />
-      )}
-      {activePage === 'blogs' && (
-        <Blogs
-          selectedPostId={selectedPostId}
-          onSelectPost={setSelectedPostId}
-          onOpenHome={() => handleNavigate('overview')}
-          onOpenAbout={() => handleNavigate('about')}
-          onOpenProjects={() => handleNavigate('projects')}
         />
       )}
     </div>
