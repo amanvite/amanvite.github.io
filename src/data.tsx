@@ -14,6 +14,7 @@ export interface ProjectItem {
   repoName: string;
   title: string;
   tag: string;
+  featured?: boolean;
   branch: string;
   commitSha: string;
   description: string;
@@ -140,24 +141,46 @@ export const STACK: StackRow[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'video-hunt',
-    repoName: 'amanvite/video-hunt',
-    title: 'Video Hunt',
+    id: 'openfetch',
+    repoName: 'amanvite/openfetch',
+    title: 'OpenFetch',
     tag: 'MEDIA TOOL',
+    featured: true,
     branch: 'main',
     commitSha: 'a4c91e2',
     description:
       'A simple tool for downloading videos and audio with fast stream parsing and format selection.',
     notes:
-      'Lightweight media extraction workflow built with JavaScript and asynchronous stream handling.',
-    tech: ['JavaScript', 'Node.js', 'REST APIs'],
+      'Built with React, Node.js, and Express for reliable stream extraction and clean downloads.',
+    tech: ['JavaScript', 'React', 'Node.js', 'Express'],
     langBar: [
       { name: 'JavaScript', pct: 86, color: '#F7DF1E' },
       { name: 'HTML', pct: 8, color: '#E34F26' },
       { name: 'CSS', pct: 6, color: '#563D7C' },
     ],
-    link: 'https://github.com/amanvite/video-hunt',
-    githubUrl: 'https://github.com/amanvite/video-hunt',
+    link: 'https://openfetch.me',
+    githubUrl: 'https://github.com/amanvite/openfetch',
+  },
+  {
+    id: 'metawipe',
+    repoName: 'amanvite/metawipe',
+    title: 'MetaWipe',
+    tag: 'PRIVACY TOOL',
+    featured: true,
+    branch: 'main',
+    commitSha: 'f82b19d',
+    description:
+      'Client-side metadata inspector and scrubber for JPEG, PNG, WebP, and PDF files with zero server uploads.',
+    notes:
+      'Runs entirely in the browser using React, TypeScript, and Vite for private, lossless metadata removal.',
+    tech: ['TypeScript', 'React', 'Vite'],
+    langBar: [
+      { name: 'TypeScript', pct: 91, color: '#3178C6' },
+      { name: 'CSS', pct: 6, color: '#563D7C' },
+      { name: 'HTML', pct: 3, color: '#E34F26' },
+    ],
+    link: 'https://amanvite.github.io/metawipe/',
+    githubUrl: 'https://github.com/amanvite/metawipe',
   },
   {
     id: 'code-extractor',
@@ -199,6 +222,15 @@ export const PROJECTS: ProjectItem[] = [
 
 export const UTILITY_PACKAGES: UtilityItem[] = [
   {
+    name: 'opensearch',
+    version: 'v1.4.0',
+    type: 'SEARCH UTILITY',
+    description:
+      'A lightweight tool for discovering publicly indexed file directories across multiple search engines.',
+    tech: ['HTML5', 'JavaScript', 'Query DSL'],
+    link: 'https://github.com/amanvite/opensearch',
+  },
+  {
     name: 'article-unblocker',
     version: 'v1.0.0',
     type: 'WEB TOOL',
@@ -206,14 +238,5 @@ export const UTILITY_PACKAGES: UtilityItem[] = [
       'A lightweight web tool for accessing archived articles and bypassing soft paywalls.',
     tech: ['HTML5', 'JavaScript', 'DOM API'],
     link: 'https://github.com/amanvite/article-unblocker',
-  },
-  {
-    name: 'open-directory-finder',
-    version: 'v1.4.0',
-    type: 'SEARCH UTILITY',
-    description:
-      'A lightweight tool for discovering publicly indexed file directories across multiple search engines.',
-    tech: ['HTML5', 'JavaScript', 'Query DSL'],
-    link: 'https://github.com/amanvite/open-directory-finder',
   },
 ];

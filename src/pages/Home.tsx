@@ -20,6 +20,9 @@ const SECTIONS = [
   { id: 'projects', label: 'Projects' },
 ];
 
+// Show only the featured projects on the homepage
+const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured);
+
 function HatchedBand() {
   return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
@@ -300,7 +303,7 @@ export default function Home({
                 className="text-xs pf-muted"
                 style={{ fontFamily: '"JetBrains Mono", monospace' }}
               >
-                ({PROJECTS.length})
+                ({FEATURED_PROJECTS.length})
               </span>
             </div>
             <button
@@ -312,10 +315,12 @@ export default function Home({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2">
-            {PROJECTS.map((project, idx) => {
+            {FEATURED_PROJECTS.map((project, idx) => {
               const isLastRowDesktop =
-                idx >= PROJECTS.length - (PROJECTS.length % 2 === 0 ? 2 : 1);
-              const isLastItem = idx === PROJECTS.length - 1;
+                idx >=
+                FEATURED_PROJECTS.length -
+                  (FEATURED_PROJECTS.length % 2 === 0 ? 2 : 1);
+              const isLastItem = idx === FEATURED_PROJECTS.length - 1;
 
               return (
                 <a

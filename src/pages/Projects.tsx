@@ -11,7 +11,7 @@ function HatchedBand() {
   return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
 }
 
-const FILTERS = ['All', 'TypeScript', 'JavaScript', 'Node.js', 'Kotlin'];
+const FILTERS = ['All', 'TypeScript', 'JavaScript', 'React', 'Node.js', 'Kotlin'];
 
 export default function Projects({
   onOpenHome,
@@ -83,7 +83,8 @@ export default function Projects({
             className="text-[11px] pf-muted hidden sm:inline"
             style={{ fontFamily: '"JetBrains Mono", monospace' }}
           >
-            {visibleProjects.length} {visibleProjects.length === 1 ? 'repository' : 'repositories'}
+            {visibleProjects.length}{' '}
+            {visibleProjects.length === 1 ? 'repository' : 'repositories'}
           </span>
         </div>
       </div>
@@ -96,7 +97,8 @@ export default function Projects({
             {visibleProjects.map((project, idx) => {
               const isLastRowDesktop =
                 idx >=
-                visibleProjects.length - (visibleProjects.length % 2 === 0 ? 2 : 1);
+                visibleProjects.length -
+                  (visibleProjects.length % 2 === 0 ? 2 : 1);
               const isLastItem = idx === visibleProjects.length - 1;
 
               return (
