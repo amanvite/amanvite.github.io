@@ -1,5 +1,5 @@
 import { useState, useEffect, type MouseEvent } from 'react';
-import { PROFILE, STACK, PROJECTS } from '../data';
+import { PROFILE, STACK, PROJECTS, EDUCATION } from '../data';
 import {
   GithubIcon,
   LinkedinIcon,
@@ -11,6 +11,7 @@ import {
   CopyIcon,
   CheckIcon,
   TechBadgeIcon,
+  CollapseIcon,
 } from '../components/Icons';
 
 const SECTIONS = [
@@ -18,9 +19,9 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'stack', label: 'Stack' },
   { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
 ];
 
-// Show only the featured projects on the homepage
 const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured);
 
 function HatchedBand() {
@@ -29,13 +30,12 @@ function HatchedBand() {
 
 export default function Home({
   onOpenProjects,
-  onOpenAbout,
 }: {
   onOpenProjects: () => void;
-  onOpenAbout: () => void;
 }) {
   const [greeting, setGreeting] = useState('Good morning');
   const [copied, setCopied] = useState(false);
+  const [eduExpanded, setEduExpanded] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -289,11 +289,8 @@ export default function Home({
 
       <HatchedBand />
 
-      <section
-        id="projects"
-        className="w-full flex-1 flex flex-col border-b pf-border scroll-mt-20"
-      >
-        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
+      <section id="projects" className="w-full border-b pf-border scroll-mt-20">
+        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
           <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold pf-title tracking-tight">
@@ -366,14 +363,101 @@ export default function Home({
 
       <HatchedBand />
 
+      <section
+        id="education"
+        className="w-full flex-1 flex flex-col border-b pf-border scroll-mt-20"
+      >
+        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card">
+          <div className="px-5 sm:px-8 py-5 border-b pf-border">
+            <h2 className="text-xl font-bold pf-title tracking-tight">
+              Education
+            </h2>
+          </div>
+
+          <div>
+            {EDUCATION.map((edu) => (
+              <div
+                key={edu.id}
+                className="px-5 sm:px-8 py-6 border-b pf-border last:border-b-0"
+              >
+                <div className="flex gap-3.5">
+                  <div className="flex flex-col items-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg border pf-border pf-subtle flex items-center justify-center pf-muted">
+                      <svg
+                        className="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                      </svg>
+                    </div>
+                    {eduExpanded && (
+                      <div className="w-3.5 flex-1 border-l border-b pf-border rounded-bl-lg ml-3.5 mt-1 mb-2.5" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div
+                      onClick={() => setEduExpanded((prev) => !prev)}
+                      className="flex items-start sm:items-center justify-between gap-2 cursor-pointer select-none group"
+                    >
+                      <h3 className="text-[15px] font-semibold pf-title group-hover:opacity-80 transition-opacity">
+                        {edu.institution}
+                      </h3>
+                      <div className="flex items-center gap-2 text-xs pf-muted shrink-0">
+                        <span>{edu.location}</span>
+                        <CollapseIcon className="w-3.5 h-3.5 pf-muted" />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs pf-muted mt-1">
+                      <span>{edu.period}</span>
+                      <span className="h-3 w-px pf-grid-bg" />
+                      <span>{edu.degreeShort}</span>
+                      <span className="h-3 w-px pf-grid-bg" />
+                      <span>{edu.field}</span>
+                    </div>
+
+                    {eduExpanded && (
+                      <div className="mt-3.5 space-y-3.5">
+                        <div className="flex items-start gap-2.5 text-[13.5px] pf-title">
+                          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 mt-2 shrink-0" />
+                          <span>{edu.summary}</span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                          {edu.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="px-3 py-0.5 rounded-full border pf-border pf-subtle text-[11px] pf-text"
+                              style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HatchedBand />
+
       <div className="w-full shrink-0">
         <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border pf-card px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
           <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
             <button onClick={scrollToTop} className="hover:underline cursor-pointer">
               Home
-            </button>
-            <button onClick={onOpenAbout} className="hover:underline cursor-pointer">
-              About
             </button>
             <button onClick={onOpenProjects} className="hover:underline cursor-pointer">
               Projects

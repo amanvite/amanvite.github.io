@@ -7,59 +7,104 @@ import {
   RepoIcon,
 } from '../components/Icons';
 
-function HatchedBand() {
-  return <div className="w-full h-7 border-b pf-border pf-hatch shrink-0" />;
+const FILTERS = ['All', 'TypeScript', 'JavaScript', 'React', 'Node.js', 'Kotlin'];
+
+function SearchIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+  );
 }
 
-const FILTERS = ['All', 'TypeScript', 'JavaScript', 'React', 'Node.js', 'Kotlin'];
+function getDisplayHost(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
 
 export default function Projects({
   onOpenHome,
-  onOpenAbout,
 }: {
   onOpenHome: () => void;
-  onOpenAbout: () => void;
 }) {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [query, setQuery] = useState('');
 
-  const visibleProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.tech.includes(activeFilter));
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const visibleProjects = PROJECTS.filter((project) => {
+    const matchesFilter =
+      activeFilter === 'All' || project.tech.includes(activeFilter);
+    const matchesQuery =
+      !normalizedQuery ||
+      project.title.toLowerCase().includes(normalizedQuery) ||
+      project.description.toLowerCase().includes(normalizedQuery) ||
+      project.tag.toLowerCase().includes(normalizedQuery) ||
+      project.tech.some((t) => t.toLowerCase().includes(normalizedQuery));
+    return matchesFilter && matchesQuery;
+  });
+
+  const visibleUtilities = UTILITY_PACKAGES.filter((pkg) => {
+    if (!normalizedQuery) return true;
+    return (
+      pkg.name.toLowerCase().includes(normalizedQuery) ||
+      pkg.description.toLowerCase().includes(normalizedQuery) ||
+      pkg.tech.some((t) => t.toLowerCase().includes(normalizedQuery))
+    );
+  });
+
+  const resetFilters = () => {
+    setActiveFilter('All');
+    setQuery('');
+  };
 
   return (
-    <div className="w-full flex-1 flex flex-col">
-      <div className="w-full border-b pf-border">
-        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-baseline gap-2.5">
-              <h1 className="text-2xl sm:text-3xl font-bold pf-title tracking-tight">
+    <div className="w-full flex-1 flex flex-col pf-bg">
+      <main className="w-full flex-1 max-w-[1040px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+        {/* Top Showcase Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+          <div>
+            <p
+              className="text-[11px] uppercase tracking-[0.18em] pf-muted mb-2"
+              style={{ fontFamily: '"JetBrains Mono", monospace' }}
+            >
+              Work &amp; Repositories
+            </p>
+            <div className="flex items-baseline gap-3">
+              <h1 className="text-3xl sm:text-4xl font-bold pf-title tracking-tight">
                 Projects
               </h1>
               <span
                 className="text-xs pf-muted"
                 style={{ fontFamily: '"JetBrains Mono", monospace' }}
               >
-                ({PROJECTS.length})
+                {PROJECTS.length + UTILITY_PACKAGES.length} shipped
               </span>
             </div>
-
-            <a
-              href={`${PROFILE.github}?tab=repositories`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border pf-border pf-subtle pf-hover text-xs font-mono pf-title transition-colors"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>github.com/{PROFILE.handle}</span>
-              <ArrowUpRightIcon className="w-3 h-3 pf-muted" />
-            </a>
           </div>
-        </div>
-      </div>
 
-      <div className="w-full border-b pf-border">
-        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-3 pf-subtle flex flex-wrap items-center justify-between gap-3">
+          <a
+            href={`${PROFILE.github}?tab=repositories`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border pf-border pf-subtle pf-hover text-xs font-mono pf-title transition-colors self-start sm:self-auto"
+          >
+            <GithubIcon className="w-4 h-4" />
+            <span>github.com/{PROFILE.handle}</span>
+            <ArrowUpRightIcon className="w-3.5 h-3.5 pf-muted" />
+          </a>
+        </div>
+
+        {/* Search & Filter Toolbar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-6 mb-8 border-b pf-border">
           <div className="flex flex-wrap items-center gap-1.5">
             {FILTERS.map((filter) => {
               const active = activeFilter === filter;
@@ -67,10 +112,10 @@ export default function Projects({
                 <button
                   key={filter}
                   onClick={() => setActiveFilter(filter)}
-                  className={`px-2.5 py-1 rounded-md text-xs transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                     active
-                      ? 'pf-btn-primary font-semibold shadow-2xs'
-                      : 'pf-card pf-text border pf-border pf-hover'
+                      ? 'pf-btn-primary font-semibold'
+                      : 'pf-subtle pf-text border pf-border pf-hover'
                   }`}
                 >
                   {filter}
@@ -79,232 +124,319 @@ export default function Projects({
             })}
           </div>
 
-          <span
-            className="text-[11px] pf-muted hidden sm:inline"
-            style={{ fontFamily: '"JetBrains Mono", monospace' }}
-          >
-            {visibleProjects.length}{' '}
-            {visibleProjects.length === 1 ? 'repository' : 'repositories'}
-          </span>
+          <div className="relative w-full md:w-64">
+            <SearchIcon className="w-3.5 h-3.5 pf-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search projects or tech..."
+              className="w-full h-9 pl-9 pr-3 rounded-lg border pf-border pf-card text-xs pf-title placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-600 transition-all"
+            />
+          </div>
         </div>
-      </div>
 
-      <HatchedBand />
-
-      <div className="w-full border-b pf-border">
-        <div className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border">
-          <div className="grid grid-cols-1 sm:grid-cols-2">
+        {/* Project Cards Grid */}
+        {visibleProjects.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
             {visibleProjects.map((project, idx) => {
-              const isLastRowDesktop =
-                idx >=
-                visibleProjects.length -
-                  (visibleProjects.length % 2 === 0 ? 2 : 1);
-              const isLastItem = idx === visibleProjects.length - 1;
+              const isLive = project.link !== project.githubUrl;
 
               return (
-                <div
+                <article
                   key={project.id}
-                  className={`group pf-card p-6 sm:p-7 flex flex-col justify-between pf-hover transition-colors border-b pf-border ${
-                    idx % 2 === 0 ? 'sm:border-r' : ''
-                  } ${isLastRowDesktop ? 'sm:border-b-0' : ''} ${
-                    isLastItem ? 'border-b-0' : ''
-                  }`}
+                  className="group rounded-2xl border pf-border pf-card overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-sm"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span
-                        className="inline-flex items-center gap-1.5 text-[11px] pf-muted"
-                        style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                      >
-                        <RepoIcon className="w-3.5 h-3.5" />
-                        <span>{project.repoName}</span>
-                      </span>
+                    {/* Mini Browser / Repo Preview Strip */}
+                    <div className="px-5 py-4 border-b pf-border pf-subtle pf-dots flex flex-col justify-between gap-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                        </div>
 
-                      <span
-                        className="text-[10px] px-2 py-0.5 rounded-full border pf-border pf-subtle pf-muted uppercase tracking-wider"
-                        style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                      >
-                        0{idx + 1} • {project.tag}
-                      </span>
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-2.5 py-0.5 rounded-md border pf-border pf-card text-[10.5px] font-mono pf-muted hover:opacity-80 truncate max-w-[220px]"
+                        >
+                          {getDisplayHost(project.link)}
+                        </a>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="text-[10px] px-2 py-0.5 rounded-md border pf-border pf-card pf-title font-medium uppercase tracking-wider"
+                            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                          >
+                            {project.tag}
+                          </span>
+                          {project.featured && (
+                            <span
+                              className="text-[10px] px-2 py-0.5 rounded-md pf-pill pf-muted uppercase tracking-wider"
+                              style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                            >
+                              Featured
+                            </span>
+                          )}
+                        </div>
+
+                        <span
+                          className="inline-flex items-center gap-1.5 text-[10.5px] pf-muted"
+                          style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isLive ? 'bg-emerald-500' : 'bg-zinc-400'
+                            }`}
+                          />
+                          <span>{isLive ? 'Live App' : 'Open Source'}</span>
+                        </span>
+                      </div>
                     </div>
+
+                    {/* Card Details */}
+                    <div className="p-6 pb-5">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span
+                          className="inline-flex items-center gap-1.5 text-[11px] pf-muted"
+                          style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                        >
+                          <RepoIcon className="w-3.5 h-3.5" />
+                          <span>{project.repoName}</span>
+                        </span>
+                        <span
+                          className="text-[11px] pf-muted"
+                          style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                        >
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 mb-2.5 group/title"
+                      >
+                        <h2 className="text-lg sm:text-xl font-bold pf-title group-hover/title:underline tracking-tight">
+                          {project.title}
+                        </h2>
+                        <ArrowUpRightIcon className="w-4 h-4 pf-muted group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 transition-transform" />
+                      </a>
+
+                      <p className="text-[13.5px] pf-text leading-relaxed mb-4">
+                        {project.description}
+                      </p>
+
+                      {project.notes && (
+                        <p className="text-xs pf-muted leading-relaxed pl-3 border-l-2 pf-border mb-5">
+                          {project.notes}
+                        </p>
+                      )}
+
+                      {/* Language Breakdown Bar */}
+                      {project.langBar.length > 0 && (
+                        <div className="mb-5">
+                          <div className="w-full h-1.5 rounded-full overflow-hidden flex pf-pill mb-2">
+                            {project.langBar.map((lang) => (
+                              <div
+                                key={lang.name}
+                                style={{
+                                  width: `${lang.pct}%`,
+                                  backgroundColor: lang.color,
+                                }}
+                                title={`${lang.name} ${lang.pct}%`}
+                              />
+                            ))}
+                          </div>
+                          <div
+                            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] pf-muted"
+                            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                          >
+                            {project.langBar.map((lang) => (
+                              <span
+                                key={lang.name}
+                                className="inline-flex items-center gap-1.5"
+                              >
+                                <span
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: lang.color }}
+                                />
+                                <span>{lang.name}</span>
+                                <span>{lang.pct}%</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Tech Stack Pills */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-0.5 pf-pill pf-text rounded-md text-[11px] font-mono border pf-border"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Footer Actions */}
+                  <div className="px-6 py-3.5 border-t pf-border pf-subtle flex items-center justify-between gap-3">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono pf-text hover:underline"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>Source code</span>
+                    </a>
 
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 mb-2 group/title"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pf-btn-primary text-xs font-medium transition-opacity"
                     >
-                      <h2 className="text-base sm:text-lg font-bold pf-title group-hover/title:underline">
-                        {project.title}
-                      </h2>
-                      <ArrowUpRightIcon className="w-4 h-4 pf-muted group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 transition-transform" />
+                      <span>{isLive ? 'Launch app' : 'Open repo'}</span>
+                      <ArrowUpRightIcon className="w-3.5 h-3.5" />
                     </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rounded-2xl border pf-border pf-subtle p-10 text-center mb-14">
+            <p className="text-sm pf-title font-medium mb-1">
+              No matching projects found
+            </p>
+            <p className="text-xs pf-muted mb-4">
+              Try clearing your search or switching the technology filter.
+            </p>
+            <button
+              onClick={resetFilters}
+              className="px-3.5 py-1.5 rounded-lg pf-btn-primary text-xs font-medium cursor-pointer"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
 
-                    <p className="text-xs sm:text-[13px] pf-text leading-relaxed mb-6">
-                      {project.description}
-                    </p>
+        {/* Compact Utilities & Packages Directory */}
+        {visibleUtilities.length > 0 && (
+          <section>
+            <div className="flex items-baseline justify-between gap-4 mb-4">
+              <div className="flex items-baseline gap-2.5">
+                <h2 className="text-lg font-bold pf-title tracking-tight">
+                  Utilities &amp; Tools
+                </h2>
+                <span
+                  className="text-xs pf-muted"
+                  style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                >
+                  ({visibleUtilities.length})
+                </span>
+              </div>
+              <span
+                className="text-[11px] pf-muted hidden sm:inline"
+                style={{ fontFamily: '"JetBrains Mono", monospace' }}
+              >
+                Lightweight Browser Tools
+              </span>
+            </div>
+
+            <div className="rounded-2xl border pf-border pf-card overflow-hidden">
+              {visibleUtilities.map((pkg) => (
+                <a
+                  key={pkg.name}
+                  href={pkg.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="grid grid-cols-1 md:grid-cols-[240px_1fr_auto] items-start md:items-center gap-3 md:gap-6 px-5 sm:px-6 py-4 border-b pf-border last:border-b-0 pf-hover transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <TerminalIcon className="w-4 h-4 pf-muted shrink-0" />
+                    <span
+                      className="text-sm font-semibold pf-title group-hover:underline truncate"
+                      style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                    >
+                      {pkg.name}
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pf-pill pf-muted border pf-border shrink-0">
+                      {pkg.version}
+                    </span>
                   </div>
 
-                  <div className="pt-3.5 border-t pf-border flex items-center justify-between gap-3">
+                  <p className="text-xs sm:text-[13px] pf-text leading-relaxed">
+                    {pkg.description}
+                  </p>
+
+                  <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
                     <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
+                      {pkg.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 pf-pill pf-text rounded text-[10.5px] font-mono border pf-border"
+                          className="px-2 py-0.5 pf-pill pf-text rounded text-[10px] font-mono border pf-border"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-1.5 rounded-md border pf-border pf-card pf-text pf-hover transition-colors"
-                        title="View Source on GitHub"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md pf-btn-primary text-[11px] font-medium transition-opacity"
-                      >
-                        <span>Open</span>
-                        <ArrowUpRightIcon className="w-3 h-3" />
-                      </a>
-                    </div>
+                    <ArrowUpRightIcon className="w-4 h-4 pf-muted group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <HatchedBand />
-
-      <div className="w-full flex-1 flex flex-col border-b pf-border">
-        <div className="w-full flex-1 lg:max-w-[820px] mx-auto lg:border-x pf-border">
-          <div className="px-5 sm:px-8 py-5 border-b pf-border flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold pf-title tracking-tight">
-                Packages &amp; Utilities
-              </h2>
-              <span
-                className="text-xs pf-muted"
-                style={{ fontFamily: '"JetBrains Mono", monospace' }}
-              >
-                ({UTILITY_PACKAGES.length})
-              </span>
+                </a>
+              ))}
             </div>
-            <span
-              className="text-[11px] pf-muted hidden sm:inline"
-              style={{ fontFamily: '"JetBrains Mono", monospace' }}
-            >
-              Open-Source Tools
-            </span>
-          </div>
+          </section>
+        )}
+      </main>
 
-          <div>
-            {UTILITY_PACKAGES.map((pkg) => (
-              <a
-                key={pkg.name}
-                href={pkg.link}
-                target="_blank"
-                rel="noreferrer"
-                className="block px-5 sm:px-8 py-5 border-b pf-border last:border-b-0 pf-hover transition-colors group"
-              >
-                <div className="flex items-center justify-between mb-1.5">
-                  <div className="flex items-center gap-2.5">
-                    <TerminalIcon className="w-4 h-4 pf-muted" />
-                    <span
-                      className="text-sm font-bold pf-title group-hover:underline"
-                      style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                    >
-                      {pkg.name}
-                    </span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pf-pill pf-text border pf-border">
-                      {pkg.version}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="text-[10px] pf-muted uppercase hidden sm:inline"
-                      style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                    >
-                      {pkg.type}
-                    </span>
-                    <ArrowUpRightIcon className="w-3.5 h-3.5 pf-muted group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
-
-                <p className="text-xs pf-text leading-relaxed mb-3">
-                  {pkg.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {pkg.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 pf-pill pf-text rounded text-[10px] font-mono border pf-border"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <HatchedBand />
-
-      <div className="w-full shrink-0">
-        <footer className="w-full lg:max-w-[820px] mx-auto lg:border-x pf-border px-5 sm:px-8 py-9 flex flex-col items-center gap-4 text-xs pf-muted">
-          <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
-            <button onClick={onOpenHome} className="hover:underline cursor-pointer">
-              Home
-            </button>
-            <button onClick={onOpenAbout} className="hover:underline cursor-pointer">
-              About
-            </button>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="hover:underline cursor-pointer"
-            >
-              Projects
-            </button>
-            <a
-              href={PROFILE.resumeUrl}
-              download="Aman_Verma_Resume.pdf"
-              className="hover:underline"
-            >
-              Resume
-            </a>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:underline"
-            >
-              GitHub
-            </a>
-          </nav>
-
-          <div
-            className="text-[11px]"
-            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+      {/* Clean Open Footer */}
+      <footer className="w-full max-w-[1040px] mx-auto px-4 sm:px-8 py-9 border-t pf-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs pf-muted shrink-0">
+        <nav className="flex flex-wrap items-center justify-center gap-6 pf-text font-medium">
+          <button onClick={onOpenHome} className="hover:underline cursor-pointer">
+            Home
+          </button>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="hover:underline cursor-pointer"
           >
-            © {new Date().getFullYear()}. All rights reserved.
-          </div>
-        </footer>
-      </div>
+            Projects
+          </button>
+          <a
+            href={PROFILE.resumeUrl}
+            download="Aman_Verma_Resume.pdf"
+            className="hover:underline"
+          >
+            Resume
+          </a>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <div
+          className="text-[11px]"
+          style={{ fontFamily: '"JetBrains Mono", monospace' }}
+        >
+          © {new Date().getFullYear()}. All rights reserved.
+        </div>
+      </footer>
     </div>
   );
 }

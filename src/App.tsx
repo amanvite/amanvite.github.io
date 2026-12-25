@@ -1,26 +1,22 @@
 import { useState, useEffect } from 'react';
 import Home from './pages/Home';
-import About from './pages/About';
 import Projects from './pages/Projects';
 import { SunIcon, MoonIcon } from './components/Icons';
 
-type PageView = 'overview' | 'about' | 'projects';
+type PageView = 'overview' | 'projects';
 
 const PAGE_PATHS: Record<PageView, string> = {
   overview: '/',
-  about: '/about',
   projects: '/projects',
 };
 
 const PAGE_TITLES: Record<PageView, string> = {
   overview: 'Aman Verma',
-  about: 'About | Aman Verma',
   projects: 'Projects | Aman Verma',
 };
 
 function getPageFromPath(pathname: string): PageView {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
-  if (normalized === '/about') return 'about';
   if (normalized === '/projects') return 'projects';
   return 'overview';
 }
@@ -170,10 +166,20 @@ export default function App() {
             transparent 8px
           );
         }
+        .pf-dots {
+          background-image: radial-gradient(var(--pf-border) 1px, transparent 1px);
+          background-size: 14px 14px;
+        }
       `}</style>
 
       <header className="sticky top-0 z-40 pf-card/90 backdrop-blur-md border-b pf-border h-14 shrink-0">
-        <div className="w-full lg:max-w-[820px] mx-auto h-full px-4 sm:px-8 lg:border-x pf-border flex items-center justify-between">
+        <div
+          className={`w-full mx-auto h-full px-4 sm:px-8 flex items-center justify-between transition-all ${
+            activePage === 'projects'
+              ? 'max-w-[1040px]'
+              : 'lg:max-w-[820px] lg:border-x pf-border'
+          }`}
+        >
           <nav className="flex items-center gap-1 text-xs">
             <button
               onClick={() => handleNavigate('overview')}
@@ -184,16 +190,6 @@ export default function App() {
               }`}
             >
               Overview
-            </button>
-            <button
-              onClick={() => handleNavigate('about')}
-              className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer ${
-                activePage === 'about'
-                  ? 'pf-pill pf-title font-semibold'
-                  : 'pf-muted hover:opacity-80'
-              }`}
-            >
-              About
             </button>
             <button
               onClick={() => handleNavigate('projects')}
@@ -215,18 +211,14 @@ export default function App() {
           >
             <span
               className={`flex items-center justify-center w-6 h-6 rounded-full transition-all ${
-                theme === 'light'
-                  ? 'pf-card pf-title shadow-2xs'
-                  : 'pf-muted'
+                theme === 'light' ? 'pf-card pf-title shadow-2xs' : 'pf-muted'
               }`}
             >
               <SunIcon className="w-3.5 h-3.5" />
             </span>
             <span
               className={`flex items-center justify-center w-6 h-6 rounded-full transition-all ${
-                theme === 'dark'
-                  ? 'pf-card pf-title shadow-2xs'
-                  : 'pf-muted'
+                theme === 'dark' ? 'pf-card pf-title shadow-2xs' : 'pf-muted'
               }`}
             >
               <MoonIcon className="w-3.5 h-3.5" />
@@ -236,22 +228,10 @@ export default function App() {
       </header>
 
       {activePage === 'overview' && (
-        <Home
-          onOpenProjects={() => handleNavigate('projects')}
-          onOpenAbout={() => handleNavigate('about')}
-        />
-      )}
-      {activePage === 'about' && (
-        <About
-          onOpenProjects={() => handleNavigate('projects')}
-          onOpenHome={() => handleNavigate('overview')}
-        />
+        <Home onOpenProjects={() => handleNavigate('projects')} />
       )}
       {activePage === 'projects' && (
-        <Projects
-          onOpenHome={() => handleNavigate('overview')}
-          onOpenAbout={() => handleNavigate('about')}
-        />
+        <Projects onOpenHome={() => handleNavigate('overview')} />
       )}
     </div>
   );
