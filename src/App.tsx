@@ -125,6 +125,8 @@ export default function App() {
           --ui-ink: #111111;
           --ui-text: #52525b;
           --ui-muted: #71717a;
+          --ui-dot: rgba(17, 17, 17, 0.08);
+          --ui-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.1);
         }
         html.dark, .dark {
           --ui-bg: #0a0a0a;
@@ -137,6 +139,8 @@ export default function App() {
           --ui-ink: #fafafa;
           --ui-text: #a1a1aa;
           --ui-muted: #71717a;
+          --ui-dot: rgba(250, 250, 250, 0.08);
+          --ui-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65);
         }
         body {
           overflow-x: clip;
@@ -152,12 +156,34 @@ export default function App() {
         .ui-card {
           background-color: var(--ui-bg);
           border: 1px solid var(--ui-border);
-          transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+          transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
         }
         .ui-card-interactive:hover {
           border-color: var(--ui-border-hover);
           background-color: var(--ui-surface);
           transform: translateY(-1px);
+        }
+        .ui-pinned-card {
+          background-color: var(--ui-bg);
+          border: 1px solid var(--ui-border);
+          transition: border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+        }
+        .ui-pinned-card:hover {
+          border-color: var(--ui-border-hover);
+          transform: translateY(-2px);
+          box-shadow: var(--ui-shadow);
+        }
+        .ui-pinned-canvas {
+          background-color: var(--ui-surface);
+          background-image: radial-gradient(var(--ui-dot) 1px, transparent 1px);
+          background-size: 14px 14px;
+        }
+        .ui-no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .ui-no-scrollbar::-webkit-scrollbar {
+          display: none;
         }
         .ui-nav-slider {
           transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
