@@ -49,12 +49,17 @@ export default function App() {
 
   useEffect(() => {
     const fontId = 'aman-portfolio-fonts';
-    if (!document.getElementById(fontId)) {
+    const existing = document.getElementById(fontId) as HTMLLinkElement | null;
+    const href =
+      'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap';
+
+    if (existing) {
+      existing.href = href;
+    } else {
       const link = document.createElement('link');
       link.id = fontId;
       link.rel = 'stylesheet';
-      link.href =
-        'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap';
+      link.href = href;
       document.head.appendChild(link);
     }
   }, []);
@@ -91,148 +96,171 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const handleNavigate = (page: PageView, sectionId?: string) => {
+  const handleNavigate = (page: PageView) => {
     setActivePage(page);
     const targetPath = PAGE_PATHS[page];
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
-
-    if (page === 'overview' && sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div
-      className={`min-h-dvh flex flex-col pf-bg pf-text font-sans transition-colors duration-200 ${theme}`}
+      className={`min-h-dvh flex flex-col ui-bg ui-text antialiased transition-colors duration-200 ${theme}`}
+      style={{
+        fontFamily:
+          '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      }}
     >
       <style>{`
         :root {
-          --pf-bg: #ffffff;
-          --pf-card: #ffffff;
-          --pf-subtle: rgba(244, 244, 245, 0.5);
-          --pf-pill: #f4f4f5;
-          --pf-border: #e4e4e7;
-          --pf-title: #18181b;
-          --pf-text: #52525b;
-          --pf-muted: #a1a1aa;
-          --pf-hover: rgba(244, 244, 245, 0.7);
-          --pf-hatch-line: #f4f4f5;
+          --ui-bg: #ffffff;
+          --ui-header: rgba(255, 255, 255, 0.85);
+          --ui-surface: #fafafa;
+          --ui-surface-hover: #f4f4f5;
+          --ui-pill: #f4f4f5;
+          --ui-border: #eaeaea;
+          --ui-border-hover: #d4d4d8;
+          --ui-ink: #111111;
+          --ui-text: #52525b;
+          --ui-muted: #71717a;
         }
         html.dark, .dark {
-          --pf-bg: #09090b;
-          --pf-card: #09090b;
-          --pf-subtle: rgba(24, 24, 27, 0.65);
-          --pf-pill: #18181b;
-          --pf-border: #27272a;
-          --pf-title: #fafafa;
-          --pf-text: #a1a1aa;
-          --pf-muted: #71717a;
-          --pf-hover: rgba(39, 39, 42, 0.5);
-          --pf-hatch-line: #18181b;
+          --ui-bg: #0a0a0a;
+          --ui-header: rgba(10, 10, 10, 0.85);
+          --ui-surface: #111113;
+          --ui-surface-hover: #18181b;
+          --ui-pill: #18181b;
+          --ui-border: #222226;
+          --ui-border-hover: #35353b;
+          --ui-ink: #fafafa;
+          --ui-text: #a1a1aa;
+          --ui-muted: #71717a;
         }
         body {
           overflow-x: clip;
+          background-color: var(--ui-bg);
         }
-        .pf-bg { background-color: var(--pf-bg); }
-        .pf-card { background-color: var(--pf-card); }
-        .pf-subtle { background-color: var(--pf-subtle); }
-        .pf-pill { background-color: var(--pf-pill); }
-        .pf-border { border-color: var(--pf-border); }
-        .pf-divide > :not([hidden]) ~ :not([hidden]) { border-color: var(--pf-border); }
-        .pf-grid-bg { background-color: var(--pf-border); }
-        .pf-title { color: var(--pf-title); }
-        .pf-text { color: var(--pf-text); }
-        .pf-muted { color: var(--pf-muted); }
-        .pf-hover:hover { background-color: var(--pf-hover); }
-        .pf-indicator { background-color: var(--pf-title); }
-        .pf-btn-primary {
-          background-color: var(--pf-title);
-          color: var(--pf-bg);
+        .ui-bg { background-color: var(--ui-bg); }
+        .ui-header { background-color: var(--ui-header); }
+        .ui-surface { background-color: var(--ui-surface); }
+        .ui-surface-hover:hover { background-color: var(--ui-surface-hover); }
+        .ui-pill { background-color: var(--ui-pill); }
+        .ui-border { border-color: var(--ui-border); }
+        .ui-divider { background-color: var(--ui-border); }
+        .ui-card {
+          background-color: var(--ui-bg);
+          border: 1px solid var(--ui-border);
+          transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
         }
-        .pf-btn-primary:hover { opacity: 0.9; }
-        .pf-hatch {
-          background-image: repeating-linear-gradient(
-            -45deg,
-            var(--pf-hatch-line),
-            var(--pf-hatch-line) 1px,
-            transparent 1px,
-            transparent 8px
-          );
+        .ui-card-interactive:hover {
+          border-color: var(--ui-border-hover);
+          background-color: var(--ui-surface);
+          transform: translateY(-1px);
         }
-        .pf-dots {
-          background-image: radial-gradient(var(--pf-border) 1px, transparent 1px);
-          background-size: 14px 14px;
+        .ui-nav-slider {
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        @keyframes uiPageFade {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .ui-page-enter {
+          animation: uiPageFade 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ui-stack-icon {
+          color: var(--stack-accent);
+        }
+        .ui-stack-icon > span {
+          background-color: var(--stack-accent);
+          color: var(--stack-fg, #ffffff);
+        }
+        .ui-stack-icon svg rect:not([fill="none"]) {
+          fill: var(--stack-accent);
+        }
+        .ui-ink { color: var(--ui-ink); }
+        .ui-text { color: var(--ui-text); }
+        .ui-muted { color: var(--ui-muted); }
+        .ui-btn-primary {
+          background-color: var(--ui-ink);
+          color: var(--ui-bg);
+        }
+        .ui-btn-primary:hover { opacity: 0.88; }
+        .ui-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+        .ui-hand {
+          font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+          font-weight: 700;
         }
       `}</style>
 
-      <header className="sticky top-0 z-40 pf-card/90 backdrop-blur-md border-b pf-border h-14 shrink-0">
-        <div
-          className={`w-full mx-auto h-full px-4 sm:px-8 flex items-center justify-between transition-all ${
-            activePage === 'projects'
-              ? 'max-w-[1040px]'
-              : 'lg:max-w-[820px] lg:border-x pf-border'
-          }`}
-        >
-          <nav className="flex items-center gap-1 text-xs">
-            <button
-              onClick={() => handleNavigate('overview')}
-              className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer ${
-                activePage === 'overview'
-                  ? 'pf-pill pf-title font-semibold'
-                  : 'pf-muted hover:opacity-80'
-              }`}
-            >
-              Overview
-            </button>
-            <button
-              onClick={() => handleNavigate('projects')}
-              className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer ${
-                activePage === 'projects'
-                  ? 'pf-pill pf-title font-semibold'
-                  : 'pf-muted hover:opacity-80'
-              }`}
-            >
-              Projects
-            </button>
-          </nav>
+      <header className="sticky top-0 z-40 ui-header backdrop-blur-md">
+        <div className="w-full max-w-[760px] mx-auto h-16 px-5 sm:px-6 flex items-center justify-center">
+          <div className="flex items-center gap-2.5">
+            <nav className="relative grid grid-cols-2 w-[172px] p-1 rounded-full ui-surface border ui-border text-xs">
+              <span
+                aria-hidden="true"
+                className={`ui-nav-slider pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full ui-bg border ui-border shadow-2xs ${
+                  activePage === 'projects' ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              />
+              <button
+                onClick={() => handleNavigate('overview')}
+                className={`relative z-10 py-1.5 rounded-full text-center transition-colors duration-200 cursor-pointer ${
+                  activePage === 'overview'
+                    ? 'ui-ink font-medium'
+                    : 'ui-muted hover:opacity-85'
+                }`}
+              >
+                Home
+              </button>
+              <button
+                onClick={() => handleNavigate('projects')}
+                className={`relative z-10 py-1.5 rounded-full text-center transition-colors duration-200 cursor-pointer ${
+                  activePage === 'projects'
+                    ? 'ui-ink font-medium'
+                    : 'ui-muted hover:opacity-85'
+                }`}
+              >
+                Projects
+              </button>
+            </nav>
 
-          <button
-            onClick={toggleTheme}
-            className="inline-flex items-center p-0.5 rounded-full border pf-border pf-pill cursor-pointer transition-all"
-            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            aria-label="Toggle theme"
-          >
-            <span
-              className={`flex items-center justify-center w-6 h-6 rounded-full transition-all ${
-                theme === 'light' ? 'pf-card pf-title shadow-2xs' : 'pf-muted'
-              }`}
+            <button
+              onClick={toggleTheme}
+              className="w-8 h-8 rounded-full border ui-border ui-surface ui-surface-hover flex items-center justify-center ui-ink transition-colors cursor-pointer"
+              title={
+                theme === 'light'
+                  ? 'Switch to dark theme'
+                  : 'Switch to light theme'
+              }
+              aria-label="Toggle theme"
             >
-              <SunIcon className="w-3.5 h-3.5" />
-            </span>
-            <span
-              className={`flex items-center justify-center w-6 h-6 rounded-full transition-all ${
-                theme === 'dark' ? 'pf-card pf-title shadow-2xs' : 'pf-muted'
-              }`}
-            >
-              <MoonIcon className="w-3.5 h-3.5" />
-            </span>
-          </button>
+              {theme === 'light' ? (
+                <MoonIcon className="w-3.5 h-3.5" />
+              ) : (
+                <SunIcon className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {activePage === 'overview' && (
-        <Home onOpenProjects={() => handleNavigate('projects')} />
-      )}
-      {activePage === 'projects' && (
-        <Projects onOpenHome={() => handleNavigate('overview')} />
-      )}
+      <div key={activePage} className="ui-page-enter flex-1 flex flex-col">
+        {activePage === 'overview' && (
+          <Home onOpenProjects={() => handleNavigate('projects')} />
+        )}
+        {activePage === 'projects' && (
+          <Projects onOpenHome={() => handleNavigate('overview')} />
+        )}
+      </div>
     </div>
   );
 }
